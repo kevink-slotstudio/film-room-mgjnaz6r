@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vaughn's Film Room</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, like a coach's film notes. Each focus area is a ranked block: clip first, then what happened / what to do. */
+:root{
+  --bg:#F3F4F9; --surface:#FFFFFF; --ink:#1B1836; --muted:#5C5878; --line:#DADBE8;
+  --teal:#0B7780; --purple:#5A3EA8;
+  --good:#17703F; --good-bg:#E2F3E9; --fix:#A54A08; --fix-bg:#FBEBD8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+    --teal:#54C9D0; --purple:#AC98F2;
+    --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+  --teal:#54C9D0; --purple:#AC98F2;
+  --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:clamp(1.5rem,4.4vw,1.9rem);font-weight:700}
+h4{font-size:1.02rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+p{margin:0;max-width:66ch}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;max-width:66ch}
+a{color:var(--teal)}
+.eyebrow{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--teal)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.lede{font-size:1.16rem;color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem;color:var(--purple)}
+header .num{display:inline-block;font-family:var(--display);font-weight:700;color:var(--teal)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+nav.jump a{text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img,figure video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0b1c}
+figcaption{font-size:.93rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+figcaption span{min-width:0;flex:1 1 220px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.speed{font:600 .85rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;flex:none}
+.speed[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.verdict .lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:1rem}
+.verdict .on .lab{color:var(--good)} .verdict .off .lab{color:var(--fix)}
+
+.works{display:flex;flex-direction:column;gap:32px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;align-items:start}
+.work .txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tag-good{align-self:flex-start;font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--good);background:var(--good-bg);padding:3px 9px;border-radius:3px}
+.short{columns:2;column-gap:32px;max-width:none}
+.short li{break-inside:avoid;margin-bottom:8px}
+
+.focus{display:flex;flex-direction:column;gap:20px;border-top:3px solid var(--ink);padding-top:20px}
+.focus-head{display:flex;gap:16px;align-items:baseline}
+.rank{font-family:var(--display);font-weight:700;font-size:3.2rem;line-height:.9;color:var(--teal);font-variant-numeric:tabular-nums;flex:none}
+.focus-head div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.saw{background:var(--fix-bg)} .box.saw h4{color:var(--fix)}
+.box.do{background:var(--good-bg)} .box.do h4{color:var(--good)}
+.box p,.box ul{max-width:none}
+.drill{border-left:4px solid var(--purple);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:6px}
+.drill h4{color:var(--purple)}
+.sub{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:20px}
+.more{border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.more summary{cursor:pointer;padding:12px 16px;font:700 1rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--purple);list-style:none;display:flex;align-items:center;gap:10px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";font-size:1.35rem;line-height:1;width:1ch;flex:none}
+.more[open] summary::before{content:"\2212"}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:4px 16px 16px}
+.more-grid.one{grid-template-columns:minmax(0,1fr);max-width:560px}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .9rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.tally{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.cues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;max-width:none}
+.cues li{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px;font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.12;text-transform:uppercase;letter-spacing:.02em}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:.95rem;display:flex;flex-direction:column;gap:12px}
+footer h2{font-size:1.3rem;color:var(--ink)}
+@media (max-width:640px){
+  .pair,.verdict,.work,.cols,.cues,.more-grid{grid-template-columns:minmax(0,1fr)}
+  .short{columns:1}
+  .rank{font-size:2.6rem}
+  table{min-width:0;font-size:.94rem}
+  th,td{padding:10px 9px}
+  th{letter-spacing:.06em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="stack">
+  <p class="eyebrow">Film review · <span class="num">#30</span></p>
+  <h1>Vaughn's Film Room</h1>
+  <p class="lede">Vaughn, I went through all 15 clips from the game against the team in blue, just under 14 minutes of game action, the way a coach watches film: one possession at a time, eyes on you and not on the ball. Below is what you already do well and the six habits that would earn you more minutes.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#short">The short version</a>
+    <a href="#working">What's working</a>
+    <a href="#focus">Six things to fix</a>
+    <a href="#card">Hustle card</a>
+    <a href="#plan">Weekly plan</a>
+  </nav>
+</header>
+
+<section class="stack-lg" id="short">
+  <div class="stack">
+    <h2>The short version</h2>
+    <p>When the ball is in front of you, or you've been given a clear job, you play hard and you play well. When the ball is somewhere else, you stand up straight and watch. These two pictures are the same player in the same game.</p>
+  </div>
+  <div class="verdict">
+    <figure class="on">
+      <img src="stills/s08.jpg" alt="Number 30 in a low, wide defensive stance guarding the ball handler at the top of the key" loading="lazy">
+      <figcaption><span><span class="lab">On the ball</span><br>Low, wide, hands active. As good a stance as anyone on the floor. <span class="ts">Clip 52:16 · 0:45</span></span></figcaption>
+    </figure>
+    <figure class="off">
+      <img src="stills/s17.jpg" alt="Number 30 standing upright with his hands down while a teammate fights two opponents for a loose ball a few feet in front of him" loading="lazy">
+      <figcaption><span><span class="lab">Off the ball</span><br>Standing tall with a loose ball a few feet away. <span class="ts">Clip 14:50 · 0:20</span></span></figcaption>
+    </figure>
+  </div>
+  <p>Coaches hand out minutes mostly on the second picture. At any moment four of the five players on the floor don't have the ball, and what they do is what wins possessions: cutting, boxing out, helping, chasing loose balls. Nothing below needs more talent or more size. It needs you to stay switched on for the whole possession, the way you already are when the ball is yours.</p>
+</section>
+
+<section class="stack-lg" id="working">
+  <div class="stack">
+    <h2>What's already working</h2>
+    <p>Keep doing all of this. A coach who sees these every game will find you minutes.</p>
+  </div>
+  <div class="works">
+    <div class="work">
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_chasedown.jpg" src="clips/chasedown.mp4" id="v-chasedown"></video>
+        <figcaption><span class="ts">Clip 19:55 · 0:48–0:53</span><button class="speed" type="button" data-for="v-chasedown" aria-pressed="false" id="s-chasedown">½ speed</button></figcaption>
+      </figure>
+      <div class="txt">
+        <span class="tag-good">Effort</span>
+        <h3>You run plays down</h3>
+        <p>Right after your own shot, you sprint baseline to baseline next to the ball handler and come out of the pile at the rim with the ball. That is a starter's play, and it's an earned one: you started under the far basket. Not every "first one back" on the film is like this. See the second half of focus area 1.</p>
+        <figure><img src="stills/s09.jpg" alt="Number 30 at the rim with the ball after sprinting back on defense" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="work">
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_pullup.jpg" src="clips/pullup.mp4" id="v-pullup"></video>
+        <figcaption><span class="ts">Clip 53:16 · 0:21–0:25</span><button class="speed" type="button" data-for="v-pullup" aria-pressed="false" id="s-pullup">½ speed</button></figcaption>
+      </figure>
+      <div class="txt">
+        <span class="tag-good">Shooting form</span>
+        <h3>Your jumper looks right</h3>
+        <p>You drive to the middle, go straight up, release high and hold your follow-through. It didn't drop, but it's a shot a coach will live with, and the mechanics are sound. You attacked with a purpose here. Remember this one when you get to focus area 2.</p>
+        <figure><img src="stills/s10.jpg" alt="Number 30 at the top of a pull-up jump shot with the ball just released" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="work">
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_push.jpg" src="clips/push.mp4" id="v-push"></video>
+        <figcaption><span class="ts">Clip 17:55 · 0:53–0:59</span><button class="speed" type="button" data-for="v-push" aria-pressed="false" id="s-push">½ speed</button></figcaption>
+      </figure>
+      <div class="txt">
+        <span class="tag-good">Decision</span>
+        <h3>Head up, right pass</h3>
+        <p>You show your hands for the outlet, push it up the sideline with your eyes up, and hit #20 ahead of the defense. Correct read. One thing to add: after the pass you slow to a jog. Pass and sprint. Fill a lane or trail the play for a rebound.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <h4>Also on film</h4>
+    <ul class="short">
+      <li>Your coach trusts you to inbound the ball, and you take care of it when you have it.</li>
+      <li>You close out to shooters with a hand up and you don't foul them.</li>
+      <li>Five straight seconds of full-court pressure on the ball, staying attached the whole way (clip below).</li>
+      <li>You point and talk on defense, and you call for the ball with a hand up.</li>
+    </ul>
+    <details class="more">
+      <summary>Watch the full-court pressure clip</summary>
+      <div class="more-grid one">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_press.jpg" src="clips/x_press.mp4" id="v-x-press-a"></video><figcaption><span><span class="ts">Clip 26:43 · 0:00–0:05</span> You pick up your man at the baseline and stay on his hip all the way to half court.</span><button class="speed" type="button" data-for="v-x-press-a" aria-pressed="false" id="s-x-press-a">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+  </div>
+</section>
+
+<section class="stack-lg" id="focus">
+  <div class="stack">
+    <h2>Six things to fix</h2>
+    <p>In order of how much each one would change what your coach sees. The first four are effort and attention. You could fix them by the next game.</p>
+  </div>
+
+  <article class="focus" id="focus-1">
+    <div class="focus-head"><span class="rank">1</span><div><h3>Don't stand. Move every two seconds.</h3><span class="ts">Clip 51:16 · 0:33–0:45</span></div></div>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_standing.jpg" src="clips/standing.mp4" id="v-standing"></video>
+      <figcaption><span>Watch the player in front of the white team's bench.</span><button class="speed" type="button" data-for="v-standing" aria-pressed="false" id="s-standing">½ speed</button></figcaption>
+    </figure>
+    <div class="pair">
+      <figure><img src="stills/s01a.jpg" alt="Number 30 standing upright in front of his bench while a teammate has the ball" loading="lazy"><figcaption><span><span class="ts">0:33</span> Arms at your sides, feet together.</span></figcaption></figure>
+      <figure><img src="stills/s01b.jpg" alt="Number 30 in the same spot twelve seconds later" loading="lazy"><figcaption><span><span class="ts">0:45</span> Twelve seconds later. Same spot.</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>For about twelve seconds you stay in one spot in front of your own bench while your teammates work the ball on the other side. You don't cut, screen or shift to a better passing angle. Your defender is free to leave you and help on the ball.</p>
+        <p>A player who stands is easy to guard and hard for the passer to find. On film it looks like four players running offense and one watching it.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Two-second rule.</strong> If you've been in one spot for two seconds, cut to the basket, screen for a teammate, or move to a spot where the passer can see you.</li>
+          <li><strong>Read the drive.</strong> Teammate drives toward you: slide to the corner. Drives away from you: lift up behind them. Knees bent, hands showing.</li>
+          <li><strong>Defender turns their head:</strong> that's your cue to cut backdoor.</li>
+          <li><strong>Shot goes up:</strong> pick a job. Crash the weak side or sprint back as the safety.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · Drive and kick</h4><p>A partner dribbles at the lane from the opposite wing. You drift to the open spot, show ten fingers, catch and shoot. Every few reps the partner yells "cut" and you go backdoor for a layup. Ten makes from each side.</p></div>
+    <figure><img src="stills/s12.jpg" alt="Number 30 standing near the opposing bench while a shot is in the air and every other player is in the lane" loading="lazy"><figcaption><span>Same habit, different possession: parked by the other team's bench through a drive, a shot and the rebound. <span class="ts">Clip 19:55 · 0:17–0:23</span></span></figcaption></figure>
+    <details class="more">
+      <summary>Same habit in 3 more clips</summary>
+      <div class="more-grid">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_stand1.jpg" src="clips/x_stand1.mp4" id="v-x-stand1"></video><figcaption><span><span class="ts">Clip 16:55 · 0:00–0:05</span> A teammate gets trapped on the baseline. You're alone on the far wing (top left), feet together and hands down. Flash toward the ball to give him an outlet.</span><button class="speed" type="button" data-for="v-x-stand1" aria-pressed="false" id="s-x-stand1">½ speed</button></figcaption></figure>
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_stand2.jpg" src="clips/x_stand2.mp4" id="v-x-stand2"></video><figcaption><span><span class="ts">Clip 15:50 · 0:12–0:20</span> Eight seconds on the far wing (left edge, near the referee) through several shots and rebounds at the rim.</span><button class="speed" type="button" data-for="v-x-stand2" aria-pressed="false" id="s-x-stand2">½ speed</button></figcaption></figure>
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_stand3.jpg" src="clips/x_stand3.mp4" id="v-x-stand3"></video><figcaption><span><span class="ts">Clip 53:16 · 0:50–0:55</span> Standing at the top with your hands down while the ball is driven and shot. You do step in to rebound right after this.</span><button class="speed" type="button" data-for="v-x-stand3" aria-pressed="false" id="s-x-stand3">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+
+    <div class="sub" id="half-court">
+      <div class="focus-head"><div><h3>Being back early is not the same as getting back</h3><span class="ts">Clip 18:55 · 0:04–0:11</span></div></div>
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_safety.jpg" src="clips/safety.mp4" id="v-safety"></video>
+        <figcaption><span>As the clip starts you're walking up from half court. Your teammates are already near the basket fighting for a rebound, so you were never part of this possession.</span><button class="speed" type="button" data-for="v-safety" aria-pressed="false" id="s-safety">½ speed</button></figcaption>
+      </figure>
+      <figure><img src="stills/s16.jpg" alt="Number 30 alone at half court while his teammates and the ball are near the far basket" loading="lazy"><figcaption><span><span class="ts">0:07</span> Your team has the ball in the frontcourt. You're at the center circle.</span></figcaption></figure>
+      <div class="cols">
+        <div class="box saw">
+          <h4>What the film shows</h4>
+          <p>You are often the first player back on defense. Several of those times it's because you never fully joined the offense. Here you're still walking up from half court while four teammates are already working near the basket, and you never go in to join them. When blue steals it a few seconds later, you're already heading back.</p>
+          <p>It looks like hustle on the next possession, but it means your team played offense four against five. A coach watching film sees that right away. Two more examples are in the section below.</p>
+        </div>
+        <div class="box do">
+          <h4>Do this instead</h4>
+          <ul>
+            <li><strong>Get all the way in.</strong> Every possession, run to a real spot inside the three-point line or on it: wing, corner or slot. Half court is not a position.</li>
+            <li><strong>Safety is a job for one moment.</strong> When a shot goes up, the guard nearest the top gets back to half court. Until then, that player is in the offense too.</li>
+            <li><strong>Ask your coach</strong> who the safety is in each set, so you know when it's you and when it isn't.</li>
+            <li><strong>Earn "first back" with your legs,</strong> the way you did on the chase-down in clip 19:55.</li>
+          </ul>
+        </div>
+      </div>
+      <details class="more">
+        <summary>Same habit in 2 more clips</summary>
+        <div class="more-grid">
+          <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_half1.jpg" src="clips/x_half1.mp4" id="v-x-half1"></video><figcaption><span><span class="ts">Clip 52:16 · 0:52–0:59</span> Your team rebounds and pushes it up the floor. You stop at half court by the scorer's table, hand on your hip, and walk in last.</span><button class="speed" type="button" data-for="v-x-half1" aria-pressed="false" id="s-x-half1">½ speed</button></figcaption></figure>
+          <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_half2.jpg" src="clips/x_half2.mp4" id="v-x-half2"></video><figcaption><span><span class="ts">Clip 54:41 · 0:14–0:20</span> You trail the break, stop well outside the three-point line in front of your bench (right side), and stay there while the possession plays out.</span><button class="speed" type="button" data-for="v-x-half2" aria-pressed="false" id="s-x-half2">½ speed</button></figcaption></figure>
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-2">
+    <div class="focus-head"><span class="rank">2</span><div><h3>Catch it like a scorer</h3><span class="ts">Clip 51:16 · 0:47–0:51</span></div></div>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_catch.jpg" src="clips/catch.mp4" id="v-catch"></video>
+      <figcaption><span>Your only touch of this possession.</span><button class="speed" type="button" data-for="v-catch" aria-pressed="false" id="s-catch">½ speed</button></figcaption>
+    </figure>
+    <div class="pair">
+      <figure><img src="stills/s02a.jpg" alt="Number 30 dribbling sideways away from the basket after catching on the wing" loading="lazy"><figcaption><span><span class="ts">0:48</span> Open catch. First move is a dribble sideways, away from the rim.</span></figcaption></figure>
+      <figure><img src="stills/s02b.jpg" alt="Number 30 passing the ball to number 1 standing about six feet away" loading="lazy"><figcaption><span><span class="ts">0:50</span> Two dribbles later, a six-foot pass back to #1.</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>You catch on the wing with room, take two dribbles toward the top and hand it back. You never turn and look at the rim, so nobody on defense has to worry about you. The same thing happens in clip 14:50 (in the section just below): your defender is sagging way off and the ball goes straight back to the passer.</p>
+        <p>The clip below is the opposite problem: a quick three from a few feet behind the line, off one dribble, five seconds into the possession. Too passive one time, too quick the next. Both come from catching the ball without a plan.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Every catch:</strong> land on two feet, ball to your shot pocket, eyes on the rim for a one-count. Then decide: shot, drive, pass, in that order.</li>
+          <li><strong>Defender hanging back?</strong> Shoot it if you're in your range, or drive right at them.</li>
+          <li><strong>Know your range.</strong> If you can't make 6 of 10 from a spot alone in the gym, it isn't a game shot yet. Step in to the line.</li>
+          <li><strong>After you shoot,</strong> follow it or get back. No watching.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="more">
+      <summary>Same habit in 1 more clip</summary>
+      <div class="more-grid one">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_catch2.jpg" src="clips/x_catch2.mp4" id="v-x-catch2"></video><figcaption><span><span class="ts">Clip 14:50 · 0:07–0:10</span> You catch at the top of the key with your defender several feet off. No look at the rim, and the ball goes straight back where it came from.</span><button class="speed" type="button" data-for="v-x-catch2" aria-pressed="false" id="s-x-catch2">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_three.jpg" src="clips/three.mp4" id="v-three"></video>
+      <figcaption><span class="ts">Clip 54:41 · 0:51–0:56</span><button class="speed" type="button" data-for="v-three" aria-pressed="false" id="s-three">½ speed</button></figcaption>
+    </figure>
+    <div class="pair">
+      <figure><img src="stills/s03a.jpg" alt="Number 30 shooting a three pointer from well behind the arc" loading="lazy"><figcaption><span><span class="ts">0:52</span> Nice form, but well behind the line and early in the possession.</span></figcaption></figure>
+      <figure><img src="stills/s03b.jpg" alt="Number 30 backing away toward half court while the rebound is contested" loading="lazy"><figcaption><span><span class="ts">0:54</span> Backing away and watching while the other team rebounds and runs.</span></figcaption></figure>
+    </div>
+    <div class="drill"><h4>Practice it · Catch-and-face series</h4><p>From each wing and the top: 10 catch-and-shoots, 10 shot-fake one-dribble pull-ups, 10 rip-through drives to a layup. Every rep starts the same way, with your eyes on the rim before the ball moves.</p></div>
+  </article>
+
+  <article class="focus" id="focus-3">
+    <div class="focus-head"><span class="rank">3</span><div><h3>Shot goes up: hit somebody, then get the ball</h3><span class="ts">Clip 53:16 · 0:40–0:43</span></div></div>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_boxout.jpg" src="clips/boxout.mp4" id="v-boxout"></video>
+      <figcaption><span>Great first half of the play. Watch what happens after you land.</span><button class="speed" type="button" data-for="v-boxout" aria-pressed="false" id="s-boxout">½ speed</button></figcaption>
+    </figure>
+    <div class="pair">
+      <figure><img src="stills/s04a.jpg" alt="Number 30 jumping with a hand up to contest a shot" loading="lazy"><figcaption><span><span class="ts">0:41</span> The good part: sprint out, hand up, no foul.</span></figcaption></figure>
+      <figure><img src="stills/s04b.jpg" alt="Number 30 standing and looking at the ball while the shooter moves past him toward the basket" loading="lazy"><figcaption><span><span class="ts">0:42</span> Then you turn and watch. The shooter (the small player in blue beside you) walks past toward the rim.</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>You do the hard part, then stop. After the contest you look up at the ball and the player you were guarding gets a free run to the basket. A teammate grabbed this one, but that was luck.</p>
+        <p>It happens on shots at both ends, including your own: you watch the ball instead of finding a body or a job. Rebounding is the quickest way for a player coming off the bench to help, and coaches notice who boxes out.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Contest, land, find the nearest blue jersey.</strong> Forearm and backside into them, hold for a count, then go get the ball.</li>
+          <li><strong>Say "shot!" out loud</strong> every time one goes up. It wakes up you and your teammates.</li>
+          <li><strong>Closest to the shooter?</strong> The shooter is yours to box out.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · Closeout, contest, box out</h4><p>Start with a foot in the paint, partner on the wing with a ball. Sprint out, short choppy steps for the last two, high hand. Partner shoots. Turn, make contact, hold two seconds, then chase the rebound. Eight reps each side.</p></div>
+    <details class="more">
+      <summary>Same habit in 2 more clips</summary>
+      <div class="more-grid">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_box1.jpg" src="clips/x_box1.mp4" id="v-x-box1"></video><figcaption><span><span class="ts">Clip 18:55 · 0:22–0:25</span> A shot goes up. You're upright near the free-throw line (right side) watching it while a blue player cuts past you into the lane, and blue comes up with the rebound.</span><button class="speed" type="button" data-for="v-x-box1" aria-pressed="false" id="s-x-box1">½ speed</button></figcaption></figure>
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_box2.jpg" src="clips/x_box2.mp4" id="v-x-box2"></video><figcaption><span><span class="ts">Clip 55:20 · 0:21–0:25</span> Same play as the main clip: a good sprint out, hand up, no foul. Then the shooter gets inside you again.</span><button class="speed" type="button" data-for="v-x-box2" aria-pressed="false" id="s-x-box2">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+  </article>
+
+  <article class="focus" id="focus-4">
+    <div class="focus-head"><span class="rank">4</span><div><h3>Loose ball? It's yours.</h3><span class="ts">Clip 14:50 · 0:19–0:23</span></div></div>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_loose1450.jpg" src="clips/loose1450.mp4" id="v-loose1450"></video>
+      <figcaption><span>You're in the middle of the screen. Watch #14 fight for the ball right in front of you.</span><button class="speed" type="button" data-for="v-loose1450" aria-pressed="false" id="s-loose1450">½ speed</button></figcaption>
+    </figure>
+    <figure><img src="stills/s17.jpg" alt="Number 30 standing upright with his hands down while the ball bounces loose a few feet in front of him" loading="lazy"><figcaption><span><span class="ts">0:20</span> The ball is loose a few feet in front of you. Your hands are at your sides.</span></figcaption></figure>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>Your teammate #14 is battling two blue players for an offensive rebound. The ball comes loose a few feet in front of you, and you stand straight up with your hands down and watch him wrestle for it. Blue comes away with it, and one of their players is already running past you before you turn to get back. That's the second picture at the top of this page.</p>
+        <p>50/50 balls are pure effort, and every coach on every bench sees who goes to the floor and who watches. This habit will change how your coach sees you faster than any other one on this list.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>One rule:</strong> if the ball is on the floor, you are moving toward it. Be first to the floor.</li>
+          <li><strong>Teammate gets there first?</strong> Get to an open spot right next to them and call for it.</li>
+          <li><strong>Rebound scrum in front of you?</strong> Same rule. Get a hand on the ball or put your body on a blue jersey so your teammate isn't fighting two players alone.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · 50/50</h4><p>Stand shoulder to shoulder with a partner. A third person rolls or bounces a ball out in front. Both chase it, and whoever wins it goes to score while the other defends. Best of ten.</p></div>
+    <details class="more">
+      <summary>Same habit in 1 more clip</summary>
+      <div class="more-grid one">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_loose2.jpg" src="clips/x_loose2.mp4" id="v-x-loose2"></video><figcaption><span><span class="ts">Clip 16:55 · 0:10–0:12</span> Three teammates scramble for the ball in the paint. You're standing in the lane a few feet away with your hands down.</span><button class="speed" type="button" data-for="v-x-loose2" aria-pressed="false" id="s-x-loose2">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+  </article>
+
+  <article class="focus" id="focus-5">
+    <div class="focus-head"><span class="rank">5</span><div><h3>Off the ball on defense: get to the help side</h3><span class="ts">Clip 19:55 · 0:02–0:05</span></div></div>
+    <figure>
+      <video controls playsinline muted loop preload="none" poster="stills/poster_helpside.jpg" src="clips/helpside.mp4" id="v-helpside"></video>
+      <figcaption><span>Ball on the far baseline. You're on the right side of the screen.</span><button class="speed" type="button" data-for="v-helpside" aria-pressed="false" id="s-helpside">½ speed</button></figcaption>
+    </figure>
+    <figure><img src="stills/s06.jpg" alt="A layup at the rim on the left while number 30 stands near the sideline on the right next to his man" loading="lazy"><figcaption><span><span class="ts">0:04</span> A baseline drive ends in a layup. You're standing next to your man, a long way from the basket.</span></figcaption></figure>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>The ball is on the opposite baseline. You're standing straight up beside your man on the far wing. When the drive comes along the baseline, nobody is in the paint to meet it.</p>
+        <p>Your man can't hurt you when the ball is two passes away from him. The driver can. Coaches play the kids who get to the right spot without being told.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Ball, you, man.</strong> When the ball is on the other side of the floor, get one foot in the paint. Point one hand at the ball and one at your man so you can see both.</li>
+          <li><strong>Move while the pass is in the air,</strong> every pass.</li>
+          <li><strong>Stay in a stance.</strong> Standing tall costs you a full step on everything.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · Shell walk-through</h4><p>Put down three cones: wing, top, opposite wing. A partner carries or passes a ball between them. You guard an imaginary player on one wing and call "ball", "deny" or "help" as you jump to the right spot before the ball arrives. Three sets of one minute.</p></div>
+    <details class="more">
+      <summary>Same habit in 1 more clip</summary>
+      <div class="more-grid one">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_help2.jpg" src="clips/x_help2.mp4" id="v-x-help2"></video><figcaption><span><span class="ts">Clip 18:55 · 0:16–0:22</span> You're upright near the elbow with your hands down. The ball handler drives right in front of you and you don't step toward him.</span><button class="speed" type="button" data-for="v-x-help2" aria-pressed="false" id="s-x-help2">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+  </article>
+
+  <article class="focus" id="focus-6">
+    <div class="focus-head"><span class="rank">6</span><div><h3>On the ball: stay down, hands back, move your feet</h3><span class="ts">Clip 52:16 · 0:44–0:47</span></div></div>
+    <div class="pair">
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_stance.jpg" src="clips/stance.mp4" id="v-stance"></video>
+        <figcaption><span>A great stance at 0:45. Two seconds later you're standing with your back to the ball.</span><button class="speed" type="button" data-for="v-stance" aria-pressed="false" id="s-stance">½ speed</button></figcaption>
+      </figure>
+      <figure>
+        <video controls playsinline muted loop preload="none" poster="stills/poster_reach.jpg" src="clips/reach.mp4" id="v-reach"></video>
+        <figcaption><span><span class="ts">Clip 55:20 · 0:46–0:49</span> Two reaches, then the ball handler turns the corner.</span><button class="speed" type="button" data-for="v-reach" aria-pressed="false" id="s-reach">½ speed</button></figcaption>
+      </figure>
+    </div>
+    <figure><img src="stills/s07a.jpg" alt="Number 30 leaning forward with an arm extended toward the ball handler" loading="lazy"><figcaption><span><span class="ts">Clip 55:20 · 0:47</span> Arm out, weight on your front foot. One dribble beats this.</span></figcaption></figure>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>You start possessions in a strong stance and you clearly want to stop the ball. Then you reach. In the first clip you lunge, get tangled with a teammate and end up standing straight with the drive going by behind you. In the second you reach twice, come up out of your stance, and the ball handler gets to the middle.</p>
+        <p>Reaching puts your weight forward, so one dribble beats you, and hands on the dribbler is how you pick up fouls. In the full-court pressure clip you also have a hand on his hip for a couple of seconds, which a strict referee will call.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Arm's length away, nose on the ball, palms up.</strong> Stay close enough to touch his jersey with your fingertips, and no closer. Line the middle of your body up with the ball instead of his chest, so he has to change direction to get past you. Keep your hands low with your palms facing the ceiling: from there you can flick up at the ball without slapping his arm, and it's hard to lunge. Slide first. The steal will come to you.</li>
+          <li><strong>Stay down until your team has the ball.</strong> Your stance at the start of a possession is great. Keep it to the end.</li>
+          <li><strong>Got beat or screened?</strong> Don't stop. Sprint to get back in front or to the next open player.</li>
+        </ul>
+      </div>
+    </div>
+    <details class="more">
+      <summary>The full-court pressure clip</summary>
+      <div class="more-grid one">
+        <figure><video controls playsinline muted loop preload="none" poster="stills/poster_x_press.jpg" src="clips/x_press.mp4" id="v-x-press-b"></video><figcaption><span><span class="ts">Clip 26:43 · 0:00–0:05</span> The effort here is excellent. Watch the hand on his hip around 0:02 and the lunge at the end.</span><button class="speed" type="button" data-for="v-x-press-b" aria-pressed="false" id="s-x-press-b">½ speed</button></figcaption></figure>
+      </div>
+    </details>
+    <div class="drill"><h4>Practice it · Towel slides</h4><p>Hold a towel behind your neck with both hands so you can't reach. A partner zigzags up the driveway with a ball and you stay in front using only your feet. Four trips. Then four more with hands free, tracing the ball without touching the dribbler.</p></div>
+  </article>
+</section>
+
+<section class="stack-lg" id="card">
+  <div class="stack">
+    <h2>Next game: your hustle card</h2>
+    <p>Have someone in the stands keep a tally, or do it yourself from the video afterward. None of these show up in the scorebook. All of them show up on film.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Count this</th><th>Goal</th><th>Tally</th></tr></thead>
+      <tbody>
+        <tr><td>Offensive possessions where you got all the way to a spot at or inside the three-point line</td><td>All of them</td><td class="tally">_____</td></tr>
+        <tr><td>Cuts, screens or relocations on offense</td><td>At least one every possession</td><td class="tally">_____</td></tr>
+        <tr><td>Box-outs with real contact</td><td>Every shot</td><td class="tally">_____</td></tr>
+        <tr><td>Loose balls you went after</td><td>Every one within three steps</td><td class="tally">_____</td></tr>
+        <tr><td>Possessions with a foot in the paint when the ball is away</td><td>All of them</td><td class="tally">_____</td></tr>
+        <tr><td>Times you stood still for more than two seconds</td><td>Zero</td><td class="tally">_____</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="cues">
+    <li>Never stand two seconds</li>
+    <li>Shot goes up: hit, then get</li>
+    <li>Ball on the floor, I'm on the floor</li>
+  </ul>
+</section>
+
+<section class="stack-lg" id="plan">
+  <div class="stack">
+    <h2>Weekly plan</h2>
+    <p>Three short sessions, about 25 minutes each. A hoop and one partner is all you need.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Session</th><th>Work</th><th>Fixes</th></tr></thead>
+      <tbody>
+        <tr><td>One</td><td>Catch-and-face series, then drive and kick</td><td class="tally">1, 2</td></tr>
+        <tr><td>Two</td><td>Closeout, contest, box out, then towel slides</td><td class="tally">3, 6</td></tr>
+        <tr><td>Three</td><td>Shell walk-through, 50/50 game, then 5 minutes of catch-and-shoot from inside your range</td><td class="tally">4, 5, 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>At team practice, pick one focus area per day and tell yourself before you walk in. Start with number 1 and number 4. They cost nothing but attention, and your coach will see the difference the same day.</p>
+</section>
+
+<footer>
+  <h2>About this review</h2>
+  <p>Based on 15 one-minute clips from a single game, covering three stretches of the recording (14:50–20:55, 25:32–27:43 and 50:15–56:20). Two pairs of clips overlap, so it comes to just under 14 minutes of unique footage. Clip names match the file names: "Clip 51:16" is the file Clip_[51_16]. Times are minutes and seconds into that clip.</p>
+  <p>Every possession was reviewed frame by frame, zoomed in on #30, and each moment shown here was checked a second time before it went on the page. Where the jersey number couldn't be read, he was followed by hair and shoes, and anything that couldn't be confirmed was left out.</p>
+  <p>Limits worth knowing: this is one game from one camera in the stands, sometimes blocked by spectators. The footage has only two or three of his shot attempts, no free throws, and too few clean screens to judge how he gets through them. Makes and misses were judged from what happened next. I also don't know the coach's instructions. Staying back as the safety during free throws looks like an assigned job, so that wasn't counted against him. Sitting at half court during live offense is called out in focus area 1, and it's worth asking the coach whether any of that is by design.</p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.speed').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = document.getElementById(btn.dataset.for);
+    if(!v) return;
+    var slow = btn.getAttribute('aria-pressed') !== 'true';
+    v.playbackRate = slow ? 0.5 : 1;
+    btn.setAttribute('aria-pressed', slow ? 'true' : 'false');
+    if (v.paused) { v.play().catch(function(){}); }
+  });
+});
+document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('play', function(){
+    var b = document.querySelector('.speed[data-for="'+v.id+'"]');
+    v.playbackRate = (b && b.getAttribute('aria-pressed') === 'true') ? 0.5 : 1;
+  });
+});
+</script>
+</body>
+</html>
