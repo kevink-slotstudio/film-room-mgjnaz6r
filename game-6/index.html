@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Vaughn's Film Room: Game 6</title>
+<meta name="claude:search" content="Sixth basketball film review written to Vaughn, number 30, from eight videos of a close tournament game, with his own highlight reel of every basket on film at the top. Short clips and marked stills show what worked and what to fix, with a since-last-game table, a hustle card and a weekly practice plan.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, like a coach's film notes. Each focus area is a ranked block: clip first, then what happened / what to do. */
+:root{
+  --bg:#F3F4F9; --surface:#FFFFFF; --ink:#1B1836; --muted:#5C5878; --line:#DADBE8;
+  --teal:#0B7780; --purple:#5A3EA8;
+  --good:#17703F; --good-bg:#E2F3E9; --fix:#A54A08; --fix-bg:#FBEBD8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+    --teal:#54C9D0; --purple:#AC98F2;
+    --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+  --teal:#54C9D0; --purple:#AC98F2;
+  --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:clamp(1.5rem,4.4vw,1.9rem);font-weight:700}
+h4{font-size:1.02rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+p{margin:0;max-width:66ch}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;max-width:66ch}
+a{color:var(--teal)}
+.eyebrow{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--teal)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.lede{font-size:1.16rem;color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem;color:var(--purple)}
+header .num{display:inline-block;font-family:var(--display);font-weight:700;color:var(--teal)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+nav.jump a{text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img,figure video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0b1c}
+figcaption{font-size:.93rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+figcaption span{min-width:0;flex:1 1 220px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.speed{font:600 .85rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;flex:none}
+.speed[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.verdict .lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:1rem}
+.verdict .on .lab{color:var(--good)} .verdict .off .lab{color:var(--fix)}
+
+.works{display:flex;flex-direction:column;gap:32px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;align-items:start}
+.work .txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tag-good{align-self:flex-start;font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--good);background:var(--good-bg);padding:3px 9px;border-radius:3px}
+.short{columns:2;column-gap:32px;max-width:none}
+.short li{break-inside:avoid;margin-bottom:8px}
+
+.focus{display:flex;flex-direction:column;gap:20px;border-top:3px solid var(--ink);padding-top:20px}
+.focus-head{display:flex;gap:16px;align-items:baseline}
+.rank{font-family:var(--display);font-weight:700;font-size:3.2rem;line-height:.9;color:var(--teal);font-variant-numeric:tabular-nums;flex:none}
+.focus-head div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.saw{background:var(--fix-bg)} .box.saw h4{color:var(--fix)}
+.box.do{background:var(--good-bg)} .box.do h4{color:var(--good)}
+.box p,.box ul{max-width:none}
+.drill{border-left:4px solid var(--purple);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:6px}
+.drill h4{color:var(--purple)}
+.sub{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:20px}
+.more{border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.more summary{cursor:pointer;padding:12px 16px;font:700 1rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--purple);list-style:none;display:flex;align-items:center;gap:10px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";font-size:1.35rem;line-height:1;width:1ch;flex:none}
+.more[open] summary::before{content:"\2212"}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:4px 16px 16px}
+.more-grid.one{grid-template-columns:minmax(0,1fr);max-width:560px}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .9rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.tally{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.cues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;max-width:none}
+.cues li{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px;font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.12;text-transform:uppercase;letter-spacing:.02em}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:.95rem;display:flex;flex-direction:column;gap:12px}
+footer h2{font-size:1.3rem;color:var(--ink)}
+@media (max-width:640px){
+  .pair,.verdict,.work,.cols,.cues,.more-grid{grid-template-columns:minmax(0,1fr)}
+  .short{columns:1}
+  .rank{font-size:2.6rem}
+  table{min-width:0;font-size:.94rem}
+  th,td{padding:10px 9px}
+  th{letter-spacing:.06em}
+}
+
+.chip{align-self:flex-start;font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.chip.better{color:var(--good);background:var(--good-bg)}
+.chip.same{color:var(--fix);background:var(--fix-bg)}
+.chip.mixed{color:var(--purple);background:var(--surface);border:1px solid var(--line)}
+.box.good{background:var(--good-bg)} .box.good h4{color:var(--good)}
+.head-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+td .chip{display:inline-block}
+.reel video{aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.reel .lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-right:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="stack">
+  <p class="eyebrow">Film review · <span class="num">#30</span> · Game 6</p>
+  <h1>Vaughn's Film Room</h1>
+  <p class="lede">Vaughn, this is number six, the third game of the winter tourney. You're in black, they're in white. I went through eight videos, about 25 minutes of footage, one possession at a time. This one was close the whole way, and you were a big part of why.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#reel">Highlight reel</a>
+    <a href="#short">The short version</a>
+    <a href="#since">Since last game</a>
+    <a href="#baskets">Every basket</a>
+    <a href="#working">What's working</a>
+    <a href="#focus">The habits</a>
+    <a href="#card">Hustle card</a>
+    <a href="#plan">Weekly plan</a>
+  </nav>
+</header>
+
+<section class="stack" id="reel">
+  <figure class="reel"><video controls playsinline preload="metadata" poster="stills/poster_reel.jpg" src="reel/reel.mp4" id="v-reel"></video><figcaption><span><span class="lab">Your highlight reel</span> All six baskets on film, plus the deflection. About a minute and a half, sound on.</span></figcaption></figure>
+</section>
+
+<section class="stack-lg" id="short">
+  <div class="stack">
+    <h2>The short version</h2>
+    <p>Fifteen points on film: three threes, a fast-break layup, a short jumper and a floater. Black lost by about three, and no one on the team scored more than you on the film I have. Your catch-and-shoot is now the most reliable thing in your game. The one habit still holding you back is the same as last time: after you shoot, you watch.</p>
+  </div>
+  <div class="verdict">
+    <figure class="on">
+      <img src="stills/poster_three2.jpg" alt="Number 30 catching the ball on the right wing, already facing the basket" loading="lazy">
+      <figcaption><span><span class="lab">Before the shot</span><br>Catch, square up, rise. That's three points. <span class="ts">Video 0397 · 1:56</span></span></figcaption>
+    </figure>
+    <figure class="off">
+      <img src="stills/nocrash_b.jpg" alt="Number 30 standing on the wing with his arm still up as his shot comes off the rim" loading="lazy">
+      <figcaption><span><span class="lab">After the shot</span><br>Your shot's coming off the rim. You're still at the three-point line. <span class="ts">Video 0397 · 3:00</span></span></figcaption>
+    </figure>
+  </div>
+  <p>The first picture is the scorer you've become. The second is the same player one minute later. Close games get decided by the second picture.</p>
+</section>
+
+<section class="stack-lg" id="since">
+  <div class="stack">
+    <h2>Since last game</h2>
+    <p>The same habits as the last two reviews. Counts are from the footage I have, which is not the whole game.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Habit</th><th>Verdict</th><th>What the film shows this time</th></tr></thead>
+      <tbody>
+        <tr><td>1. Standing still, hovering at half court</td><td><span class="chip mixed">Can't tell</span></td><td>Nothing clear enough to count this time.</td></tr>
+        <tr><td>2. Catching without facing the basket</td><td><span class="chip better">Better again</span></td><td>Three threes, each with your feet set and your eyes on the rim before the ball arrived.</td></tr>
+        <tr><td>3. Boxing out and following your shot</td><td><span class="chip same">Same</span></td><td>Still the big one. After your missed jumper in Video 0397, you held the follow-through and stayed outside.</td></tr>
+        <tr><td>4. Loose balls</td><td><span class="chip better">Good again</span></td><td>You knocked the ball loose and got your hands on it first. Three games in a row now.</td></tr>
+        <tr><td>5. Help-side position</td><td><span class="chip mixed">Can't tell</span></td><td>Not enough clear looks at you two passes from the ball.</td></tr>
+        <tr><td>6. On-ball stance and reaching</td><td><span class="chip better">Good</span></td><td>The deflection was a quick, low swipe at the ball, not a grab at the player.</td></tr>
+        <tr><td>A. Leaving before your team has the ball</td><td><span class="chip mixed">Can't tell</span></td><td>One fast break on film, and it ended in your layup. Not enough to judge your timing.</td></tr>
+        <tr><td>B. Handling pressure</td><td><span class="chip mixed">Can't tell</span></td><td>No turnovers of yours on film, but not enough clear looks under pressure to call it.</td></tr>
+        <tr><td>Walking while the ball is live</td><td><span class="chip mixed">Can't tell</span></td><td>None I could confirm.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="stack-lg" id="baskets">
+  <div class="stack">
+    <h2>Every basket: 15 points</h2>
+    <p>Six baskets on film, in game order. I checked each one frame by frame, with your number readable and the ball going through the net. A few of black's points happened while the camera was off, so you may have scored more than this.</p>
+  </div>
+  <div class="pair">
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_three1.jpg" src="clips/three1.mp4" id="v-three1"></video><figcaption><span><span class="ts">Video 0393 · 6:53–6:58</span> #20 finds you. Catch, rise over #3, three.</span><button class="speed" type="button" data-for="v-three1" aria-pressed="false" id="s-three1">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_layup.jpg" src="clips/layup.mp4" id="v-layup"></video><figcaption><span><span class="ts">Video 0393 · 7:10–7:16</span> #20 rebounds and throws it ahead. You beat #10 down the floor and lay it in.</span><button class="speed" type="button" data-for="v-layup" aria-pressed="false" id="s-layup">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_short.jpg" src="clips/short.mp4" id="v-short"></video><figcaption><span><span class="ts">Video 0395 · 2:09–2:17</span> Your pass ahead starts it. #11 gets it back to you, and you finish on the right block.</span><button class="speed" type="button" data-for="v-short" aria-pressed="false" id="s-short">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_wing3.jpg" src="clips/wing3.mp4" id="v-wing3"></video><figcaption><span><span class="ts">Video 0396 · 2:00–2:06</span> Catch on the right wing, one dribble, three over #34.</span><button class="speed" type="button" data-for="v-wing3" aria-pressed="false" id="s-wing3">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_three2.jpg" src="clips/three2.mp4" id="v-three2"></video><figcaption><span><span class="ts">Video 0397 · 1:55–2:00</span> Right wing again, right over #34 again. Swish.</span><button class="speed" type="button" data-for="v-three2" aria-pressed="false" id="s-three2">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_floater.jpg" src="clips/floater.mp4" id="v-floater"></video><figcaption><span><span class="ts">Video 0398 · 3:44–3:48</span> Floater from the left side of the lane. It rolls around and drops.</span><button class="speed" type="button" data-for="v-floater" aria-pressed="false" id="s-floater">½ speed</button></figcaption></figure>
+  </div>
+</section>
+
+<section class="stack-lg" id="working">
+  <div class="stack">
+    <h2>What's working</h2>
+    <p>Three things from this game that a coach wants to see every time.</p>
+  </div>
+  <div class="works">
+    <div class="work">
+      <figure><img src="stills/wing3_b.jpg" alt="Number 30 at the top of his jump shot on the right wing as a defender closes out" loading="lazy"><figcaption><span><span class="ts">Video 0396 · 2:04</span> Straight up, ball out front.</span></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Scoring</span>
+        <h3>Catch, square, shoot</h3>
+        <p>Three threes, and they all look alike. Your feet are set before the pass gets there, you face the rim, and you go straight up. When #34 closed out hard, you took one dribble to get him off balance and then shot it. That's a scorer's move.</p>
+      </div>
+    </div>
+    <div class="work">
+      <figure><img src="stills/poster_layup.jpg" alt="Number 30 laying the ball up on a fast break" loading="lazy"><figcaption><span><span class="ts">Video 0393 · 7:14</span> First one down the floor.</span></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Effort</span>
+        <h3>Run when it's yours</h3>
+        <p>#20 grabs the rebound and throws it long. You've already got a step on #10, you catch it in stride and lay it in. When your team gets the ball, run. A guard who runs gets easy baskets.</p>
+      </div>
+    </div>
+    <div class="work">
+      <figure><video controls playsinline muted loop preload="none" poster="stills/poster_deflect.jpg" src="clips/deflect.mp4" id="v-deflect"></video><figcaption><span><span class="ts">Video 0398 · 3:04–3:12</span></span><button class="speed" type="button" data-for="v-deflect" aria-pressed="false" id="s-deflect">½ speed</button></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Defense</span>
+        <h3>Quick hands, then go</h3>
+        <p>#14 is dribbling near the elbow. You get low, swipe at the ball and knock it loose, and you're the first one to it. Black keeps it, and #5 scores at the other end. Watch the end of the clip: you sprint the floor right behind the play.</p>
+        <figure><img src="stills/deflect_b.jpg" alt="Number 30 running toward the basket behind the play" loading="lazy"><figcaption><span><span class="ts">3:11</span> Still running, all the way to the rim.</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <h4>Also on film</h4>
+    <ul class="short">
+      <li>The pass ahead that starts the play in Video 0395 is a good one: you saw #11 running and hit him early.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stack-lg" id="focus">
+  <div class="stack">
+    <h2>The habits</h2>
+    <p>Same list, same order. Habit 3 is the one to work on this week. In a three-point game, it's the difference.</p>
+  </div>
+
+  <article class="focus" id="focus-1">
+    <div class="focus-head"><span class="rank">1</span><div><div class="head-row"><h3>Don't stand. Get back in the play.</h3><span class="chip mixed">Can't tell</span></div></div></div>
+    <div class="box do">
+      <h4>Nothing new to show</h4>
+      <p>No clear moment of you standing at half court this game. Not counted either way. Keep the rule: clock running, you're either crashing or getting back.</p>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-2">
+    <div class="focus-head"><span class="rank">2</span><div><div class="head-row"><h3>Catch it like a scorer</h3><span class="chip better">Better again</span></div><span class="ts">Video 0397 · 1:56–1:58</span></div></div>
+    <div class="pair">
+      <figure><img src="stills/poster_three2.jpg" alt="Number 30 with the ball on the right wing facing the basket" loading="lazy"><figcaption><span><span class="ts">1:56</span> Ball in, eyes already on the rim.</span></figcaption></figure>
+      <figure><img src="stills/three2_b.jpg" alt="Number 30 releasing a three over a defender's outstretched hand" loading="lazy"><figcaption><span><span class="ts">1:57</span> #34 is right there. Doesn't matter.</span></figcaption></figure>
+    </div>
+    <div class="box good">
+      <h4>What got better</h4>
+      <p>Four games in a row now. This is no longer a habit to fix. It's a strength. The next step is the drive: when they close out this hard, a shot fake and one dribble past him gets you to the rim.</p>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-3">
+    <div class="focus-head"><span class="rank">3</span><div><div class="head-row"><h3>The shot goes up. Your play isn't over.</h3><span class="chip same">Same</span></div><span class="ts">Video 0397 · 2:57–3:01</span></div></div>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_nocrash.jpg" src="clips/nocrash.mp4" id="v-nocrash"></video><figcaption><span>You pull up from the wing. Watch where you are when the ball comes off the rim.</span><button class="speed" type="button" data-for="v-nocrash" aria-pressed="false" id="s-nocrash">½ speed</button></figcaption></figure>
+    <div class="pair">
+      <figure><img src="stills/poster_nocrash.jpg" alt="Number 30 rising for a jump shot on the wing" loading="lazy"><figcaption><span><span class="ts">2:58</span> Good shot, good form.</span></figcaption></figure>
+      <figure><img src="stills/nocrash_b.jpg" alt="Number 30 still on the wing with his arm up while the ball is at the rim" loading="lazy"><figcaption><span><span class="ts">3:00</span> The miss is coming off. You haven't moved.</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>Your follow-through is great. Then you hold it, and hold it, while the rebound comes off. White gets it. It's the one habit that hasn't moved in five games.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Hold the follow-through for one count only,</strong> then take two hard steps toward the rim.</li>
+          <li><strong>Long shots bounce long.</strong> On a miss from the wing, the ball usually comes back out to the free-throw line or the other wing. Go there.</li>
+          <li><strong>Teammate shoots:</strong> find a white jersey, hit him, then go get the ball.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · Shoot and chase</h4><p>The main drill again this week. After every shot, hold the follow-through for one count, then sprint and touch the rebound before it bounces twice. Make or miss. Ten from each wing and the top.</p></div>
+  </article>
+
+  <article class="focus" id="focus-4">
+    <div class="focus-head"><span class="rank">4</span><div><div class="head-row"><h3>Loose ball? It's yours.</h3><span class="chip better">Good again</span></div><span class="ts">Video 0398 · 3:05</span></div></div>
+    <figure><img src="stills/poster_deflect.jpg" alt="Number 30 reaching low to knock the ball away from a white dribbler" loading="lazy"><figcaption><span><span class="ts">3:05</span> Ball knocked loose. You get to it first.</span></figcaption></figure>
+    <div class="box good">
+      <h4>Holding steady</h4>
+      <p>Three games in a row. This one's a habit now.</p>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-5">
+    <div class="focus-head"><span class="rank">5</span><div><div class="head-row"><h3>Off the ball on defense: get to the help side</h3><span class="chip mixed">Can't tell</span></div></div></div>
+    <div class="box do">
+      <h4>Nothing new to show</h4>
+      <p>Too few clear looks at you two passes away from the ball. Not counted either way. Ball on the other side: one foot in the paint, one hand pointing at the ball and one at your man.</p>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-6">
+    <div class="focus-head"><span class="rank">6</span><div><div class="head-row"><h3>On the ball: stay down, hands back, move your feet</h3><span class="chip better">Good</span></div><span class="ts">Video 0398 · 3:04–3:06</span></div></div>
+    <div class="box good">
+      <h4>What the film shows</h4>
+      <p>On the deflection you got low and swiped at the ball, not at the player. That's the right way to reach: at the ball, low, and only when it's out away from his body.</p>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-b">
+    <div class="focus-head"><span class="rank">B</span><div><div class="head-row"><h3>Under pressure: protect the dribble</h3><span class="chip mixed">Can't tell</span></div></div></div>
+    <div class="box do">
+      <h4>Keep it going</h4>
+      <p>No turnovers of yours on the film I have, which is good after last game. Keep the rules from last week: shoulder into him, ball on the far side, and never dribble into a corner.</p>
+    </div>
+  </article>
+</section>
+
+<section class="stack-lg" id="card">
+  <div class="stack">
+    <h2>Next game: your hustle card</h2>
+    <p>Same card, with the top line back to habit 3. The last column is what I counted in this game's footage. It's close, not exact.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Count this</th><th>Goal</th><th>This game</th></tr></thead>
+      <tbody>
+        <tr><td>Your own misses you went after</td><td>Every one</td><td class="tally">0 of 1 seen</td></tr>
+        <tr><td>Box-outs with real contact in live play</td><td>Every shot</td><td class="tally">0 seen</td></tr>
+        <tr><td>Loose balls within three steps that you went after</td><td>Every one</td><td class="tally">1 of 1</td></tr>
+        <tr><td>Times you got stripped dribbling</td><td>Zero</td><td class="tally">0 seen</td></tr>
+        <tr><td>Threes</td><td>Bonus</td><td class="tally">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="cues">
+    <li>Shot goes up: follow it</li>
+    <li>Ball on the floor: it's mine</li>
+    <li>Our ball: run</li>
+  </ul>
+</section>
+
+<section class="stack-lg" id="plan">
+  <div class="stack">
+    <h2>Weekly plan</h2>
+    <p>Three short sessions, about 25 minutes each. A hoop and one or two partners.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Session</th><th>Work</th><th>Fixes</th></tr></thead>
+      <tbody>
+        <tr><td>One</td><td>Shoot and chase, then closeout and drive: partner runs at you, you shot-fake and go</td><td class="tally">3, 2</td></tr>
+        <tr><td>Two</td><td>Box-out battles: partner shoots, you hit him and get the ball before it bounces twice</td><td class="tally">3</td></tr>
+        <tr><td>Three</td><td>Pressure dribbling, then shoot and chase again</td><td class="tally">B, 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>At team practice this week, one thing: every time you shoot, take two steps toward the rim before you do anything else.</p>
+</section>
+
+<footer>
+  <h2>About this review</h2>
+  <p>Based on eight recordings from one game, about 25 minutes in total including dead-ball time. He wears black, number 30. Video numbers match the file names: "Video 0393" is the file IMG_0393. Times are minutes and seconds into that file.</p>
+  <p>Every recording was scanned every few seconds to find him, then live possessions were stepped through more closely. Each moment on this page was checked again frame by frame, with the jersey number readable before it went on the page. On the deflection his number isn't readable at the moment of the swipe; it's the same player whose number is readable a few seconds later as he runs the floor.</p>
+  <p>The highlight reel has all six baskets plus the deflection. Its zooms, slow motion and freeze frames are cut from the same footage. Nothing is added except graphics and music, which was made for the reel.</p>
+  <p>Limits worth knowing: one camera in the stands that follows the ball, so he is often small or out of frame. A spectator walks in front of the camera just as his first three goes in; the scoreboard confirms it. The final score isn't fully readable on the film, but black lost by about three. A few of black's points were scored while the camera was off or couldn't be tied to a shooter. I don't know the coach's instructions.</p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.speed').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = document.getElementById(btn.dataset.for);
+    if(!v) return;
+    var slow = btn.getAttribute('aria-pressed') !== 'true';
+    v.playbackRate = slow ? 0.5 : 1;
+    btn.setAttribute('aria-pressed', slow ? 'true' : 'false');
+    if (v.paused) { v.play().catch(function(){}); }
+  });
+});
+document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('play', function(){
+    var b = document.querySelector('.speed[data-for="'+v.id+'"]');
+    v.playbackRate = (b && b.getAttribute('aria-pressed') === 'true') ? 0.5 : 1;
+  });
+});
+</script>
+</body>
+</html>
