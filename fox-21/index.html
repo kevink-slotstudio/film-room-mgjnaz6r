@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Fox's Film Room</title>
+<meta name="claude:search" content="Fox film room basketball">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, like a coach's film notes. Each focus area is a ranked block: clip first, then what happened / what to do. */
+:root{
+  --bg:#F3F4F9; --surface:#FFFFFF; --ink:#1B1836; --muted:#5C5878; --line:#DADBE8;
+  --teal:#0B7780; --purple:#5A3EA8;
+  --good:#17703F; --good-bg:#E2F3E9; --fix:#A54A08; --fix-bg:#FBEBD8;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+    --teal:#54C9D0; --purple:#AC98F2;
+    --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121022; --surface:#1C1933; --ink:#ECEBF5; --muted:#A9A5C4; --line:#343056;
+  --teal:#54C9D0; --purple:#AC98F2;
+  --good:#62D69E; --good-bg:#15301F; --fix:#F3A75C; --fix-bg:#38260F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:56px}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+h2{font-size:clamp(1.8rem,5vw,2.4rem);font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+h3{font-size:clamp(1.5rem,4.4vw,1.9rem);font-weight:700}
+h4{font-size:1.02rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+p{margin:0;max-width:66ch}
+ul{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:8px;max-width:66ch}
+a{color:var(--teal)}
+.eyebrow{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--teal)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-lg{display:flex;flex-direction:column;gap:28px}
+.lede{font-size:1.16rem;color:var(--muted)}
+.ts{font-variant-numeric:tabular-nums;font-family:var(--display);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.98rem;color:var(--purple)}
+header .num{display:inline-block;font-family:var(--display);font-weight:700;color:var(--teal)}
+nav.jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.95rem}
+nav.jump a{text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+nav.jump a:hover,nav.jump a:focus-visible{border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+figure{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+figure img,figure video{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#0d0b1c}
+figcaption{font-size:.93rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;justify-content:space-between}
+figcaption span{min-width:0;flex:1 1 220px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.speed{font:600 .85rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer;flex:none}
+.speed[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+
+.verdict{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.verdict .lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:1rem}
+.verdict .on .lab{color:var(--good)} .verdict .off .lab{color:var(--fix)}
+
+.works{display:flex;flex-direction:column;gap:32px}
+.work{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:20px;align-items:start}
+.work .txt{display:flex;flex-direction:column;gap:8px;min-width:0}
+.tag-good{align-self:flex-start;font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--good);background:var(--good-bg);padding:3px 9px;border-radius:3px}
+.short{columns:2;column-gap:32px;max-width:none}
+.short li{break-inside:avoid;margin-bottom:8px}
+
+.focus{display:flex;flex-direction:column;gap:20px;border-top:3px solid var(--ink);padding-top:20px}
+.focus-head{display:flex;gap:16px;align-items:baseline}
+.rank{font-family:var(--display);font-weight:700;font-size:3.2rem;line-height:.9;color:var(--teal);font-variant-numeric:tabular-nums;flex:none}
+.focus-head div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.box{border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.saw{background:var(--fix-bg)} .box.saw h4{color:var(--fix)}
+.box.do{background:var(--good-bg)} .box.do h4{color:var(--good)}
+.box p,.box ul{max-width:none}
+.drill{border-left:4px solid var(--purple);padding:2px 0 2px 16px;display:flex;flex-direction:column;gap:6px}
+.drill h4{color:var(--purple)}
+.sub{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:20px}
+.more{border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.more summary{cursor:pointer;padding:12px 16px;font:700 1rem var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--purple);list-style:none;display:flex;align-items:center;gap:10px}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"+";font-size:1.35rem;line-height:1;width:1ch;flex:none}
+.more[open] summary::before{content:"\2212"}
+.more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:4px 16px 16px}
+.more-grid.one{grid-template-columns:minmax(0,1fr);max-width:560px}
+
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;background:var(--surface);border-radius:6px;overflow:hidden}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .9rem var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.tally{font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+.cues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;padding:0;max-width:none}
+.cues li{background:var(--ink);color:var(--bg);border-radius:6px;padding:16px;font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.12;text-transform:uppercase;letter-spacing:.02em}
+footer{border-top:1px solid var(--line);padding-top:24px;color:var(--muted);font-size:.95rem;display:flex;flex-direction:column;gap:12px}
+footer h2{font-size:1.3rem;color:var(--ink)}
+@media (max-width:640px){
+  .pair,.verdict,.work,.cols,.cues,.more-grid{grid-template-columns:minmax(0,1fr)}
+  .short{columns:1}
+  .rank{font-size:2.6rem}
+  table{min-width:0;font-size:.94rem}
+  th,td{padding:10px 9px}
+  th{letter-spacing:.06em}
+}
+
+.chip{align-self:flex-start;font:700 .82rem var(--display);letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.chip.better{color:var(--good);background:var(--good-bg)}
+.chip.same{color:var(--fix);background:var(--fix-bg)}
+.chip.mixed{color:var(--purple);background:var(--surface);border:1px solid var(--line)}
+.box.good{background:var(--good-bg)} .box.good h4{color:var(--good)}
+.head-row{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+td .chip{display:inline-block}
+.reel video{aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.reel .lab{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-right:8px}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="stack">
+  <p class="eyebrow">Film review · <span class="num">#21</span> · Winter tourney</p>
+  <h1>Fox's Film Room</h1>
+  <p class="lede">Fox, this is your first one of these. You're number 21 in black, and the other team is in white. I went through all seven videos of the game, about 20 minutes of footage, one possession at a time, looking only for you. You didn't take a shot, but you were in the middle of a lot of good things. Here's what the film shows.</p>
+  <nav class="jump" aria-label="Sections">
+    <a href="#reel">Highlight reel</a>
+    <a href="#short">The short version</a>
+    <a href="#plays">Your best plays</a>
+    <a href="#working">What's working</a>
+    <a href="#focus">The habits</a>
+    <a href="#card">Hustle card</a>
+    <a href="#plan">Weekly plan</a>
+  </nav>
+</header>
+
+<section class="stack" id="reel">
+  <figure class="reel"><video controls playsinline preload="metadata" poster="stills/poster_reel.jpg" src="reel/reel.mp4" id="v-reel"></video><figcaption><span><span class="lab">Your highlight reel</span> Two assists and four hustle plays. About a minute, sound on.</span></figcaption></figure>
+</section>
+
+<section class="stack-lg" id="short">
+  <div class="stack">
+    <h2>The short version</h2>
+    <p>Two assists, both to #30: you swung it to him for a three, and you got the ball and fired it ahead for his pull-up. You poked the ball loose, crashed the glass, got knocked flat and popped right back up, and contested at the rim. That's a player coaches trust. What's missing is your own shot. You didn't take one on the film I have, and when you're open, the defense should have to worry about you.</p>
+  </div>
+  <div class="verdict">
+    <figure class="on">
+      <img src="stills/poster_crash.jpg" alt="Number 21 running in from the wing toward the basket as a teammate shoots" loading="lazy">
+      <figcaption><span><span class="lab">Shot goes up</span><br>You're sprinting to the rim. <span class="ts">Video 0368 · 5:16</span></span></figcaption>
+    </figure>
+    <figure class="off">
+      <img src="stills/corner_b.jpg" alt="Number 21 standing on the right wing after a teammate's shot" loading="lazy">
+      <figcaption><span><span class="lab">Shot goes up</span><br>Same game, later. You're still on the wing. <span class="ts">Video 0372 · 0:53</span></span></figcaption>
+    </figure>
+  </div>
+  <p>Both pictures are you after a teammate shoots. The first one gets your team second chances. Do that every time.</p>
+</section>
+
+<section class="stack-lg" id="plays">
+  <div class="stack">
+    <h2>Your best plays</h2>
+    <p>No shots of yours on the film, so here are the plays where you made something happen, in game order. I checked each one frame by frame with your number readable.</p>
+  </div>
+  <div class="pair">
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_poke.jpg" src="clips/poke.mp4" id="v-poke"></video><figcaption><span><span class="ts">Video 0367 · 3:39–3:44</span> Low on the ball handler, and you poke it loose.</span><button class="speed" type="button" data-for="v-poke" aria-pressed="false" id="s-poke">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_assist.jpg" src="clips/assist.mp4" id="v-assist"></video><figcaption><span><span class="ts">Video 0368 · 4:17–4:24</span> #20 drives and kicks it to you. You move it right on to #30, and he hits the three.</span><button class="speed" type="button" data-for="v-assist" aria-pressed="false" id="s-assist">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_crash.jpg" src="clips/crash.mp4" id="v-crash"></video><figcaption><span><span class="ts">Video 0368 · 5:15–5:20</span> Shot goes up and you run in from the wing to fight for it.</span><button class="speed" type="button" data-for="v-crash" aria-pressed="false" id="s-crash">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_outlet.jpg" src="clips/outlet.mp4" id="v-outlet"></video><figcaption><span><span class="ts">Video 0368 · 5:41–5:47</span> You come up with the ball and throw it ahead right away. #30 pulls up and scores.</span><button class="speed" type="button" data-for="v-outlet" aria-pressed="false" id="s-outlet">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_getup.jpg" src="clips/getup.mp4" id="v-getup"></video><figcaption><span><span class="ts">Video 0371 · 0:10–0:13</span> #2 runs you over. Two seconds later you're up and guarding again.</span><button class="speed" type="button" data-for="v-getup" aria-pressed="false" id="s-getup">½ speed</button></figcaption></figure>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_contest.jpg" src="clips/contest.mp4" id="v-contest"></video><figcaption><span><span class="ts">Video 0373 · 0:06–0:09</span> Hand straight up on a shot at the rim.</span><button class="speed" type="button" data-for="v-contest" aria-pressed="false" id="s-contest">½ speed</button></figcaption></figure>
+  </div>
+</section>
+
+<section class="stack-lg" id="working">
+  <div class="stack">
+    <h2>What's working</h2>
+    <p>Three things from this game that a coach wants to see every time.</p>
+  </div>
+  <div class="works">
+    <div class="work">
+      <figure><img src="stills/poster_assist.jpg" alt="Number 21 holding the ball at the left elbow, about to pass" loading="lazy"><figcaption><span><span class="ts">Video 0368 · 4:20</span> Catch, look, pass. No dribble needed.</span></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Passing</span>
+        <h3>You see the open man</h3>
+        <p>When #20 kicks it to you, you don't hold it. #30 is open on the left wing, and the ball is in his hands before his defender gets there. On the second assist, you have the ball for less than a second before it's flying up the floor. Quick decisions like that are why both turned into points.</p>
+      </div>
+    </div>
+    <div class="work">
+      <figure><img src="stills/getup_b.jpg" alt="Number 21 back on his feet and guarding after being knocked down" loading="lazy"><figcaption><span><span class="ts">Video 0371 · 0:12</span> Up, and already back in his stance.</span></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Toughness</span>
+        <h3>You get back up</h3>
+        <p>White #2 runs into you in the lane and you hit the floor hard. No complaining, no looking at the ref. You're up and guarding your man before the play even gets going. Teammates notice that.</p>
+      </div>
+    </div>
+    <div class="work">
+      <figure><img src="stills/poke_b.jpg" alt="Number 21 reaching low and knocking the ball away from a dribbler" loading="lazy"><figcaption><span><span class="ts">Video 0367 · 3:40</span> Low hand, right at the ball.</span></figcaption></figure>
+      <div class="txt">
+        <span class="tag-good">Defense</span>
+        <h3>Active hands</h3>
+        <p>You stay low in front of the ball handler and knock it loose when he dribbles it out in front of him. On another play you jump in and fight for a rebound in a crowd under the basket. You want the ball, and that's a good thing.</p>
+      </div>
+    </div>
+  </div>
+  <div class="stack">
+    <h4>Also on film</h4>
+    <ul class="short">
+      <li>In Video 0367 at 2:07 you beat everyone down the floor and stood open on the left wing calling for it. Nobody passed. Keep running like that and the passes will come.</li>
+      <li>After #30's free throws in Video 0369 at 1:22, you sprinted back on defense.</li>
+      <li>On a sideline inbound in Video 0372 at 0:09 you fought through a tight denial to get open.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stack-lg" id="focus">
+  <div class="stack">
+    <h2>The habits</h2>
+    <p>Three things to work on, most important first. Habit 1 is the one for this week.</p>
+  </div>
+
+  <article class="focus" id="focus-1">
+    <div class="focus-head"><span class="rank">1</span><div><div class="head-row"><h3>A shot goes up. Crash, every time.</h3><span class="chip mixed">Sometimes</span></div><span class="ts">Video 0372 · 0:51–0:55</span></div></div>
+    <figure><video controls playsinline muted loop preload="none" poster="stills/poster_corner.jpg" src="clips/corner.mp4" id="v-corner"></video><figcaption><span>Black shoots from the left side. Watch where you are on the right wing.</span><button class="speed" type="button" data-for="v-corner" aria-pressed="false" id="s-corner">½ speed</button></figcaption></figure>
+    <div class="pair">
+      <figure><img src="stills/poster_corner.jpg" alt="Number 21 on the right wing as a teammate shoots" loading="lazy"><figcaption><span><span class="ts">0:52</span> The shot's in the air.</span></figcaption></figure>
+      <figure><img src="stills/corner_b.jpg" alt="Number 21 still on the right wing after the shot" loading="lazy"><figcaption><span><span class="ts">0:53</span> It's off the rim. You haven't moved.</span></figcaption></figure>
+    </div>
+    <div class="cols">
+      <div class="box saw">
+        <h4>What the film shows</h4>
+        <p>In Video 0368 at 5:15 you crash hard from the wing, and it's one of your best plays. Here, you stay on the wing. Shots from the other side of the floor usually bounce long toward the weak side, which is right where you are standing.</p>
+      </div>
+      <div class="box do">
+        <h4>Do this instead</h4>
+        <ul>
+          <li><strong>Ball leaves the shooter's hand, you go.</strong> Two hard steps toward the rim before you even look.</li>
+          <li><strong>Weak side is the best spot.</strong> Most misses come off the far side of the rim.</li>
+          <li><strong>Find a white jersey, hit him,</strong> then go get the ball.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="drill"><h4>Practice it · Weak-side crash</h4><p>Stand on the wing. A partner shoots from the other wing. As soon as it leaves his hand, crash and grab it before it bounces twice. Ten from each side.</p></div>
+  </article>
+
+  <article class="focus" id="focus-2">
+    <div class="focus-head"><span class="rank">2</span><div><div class="head-row"><h3>Look for your own shot</h3><span class="chip same">Work on it</span></div></div></div>
+    <div class="box saw">
+      <h4>What the film shows</h4>
+      <p>Zero shots on the film I have. On the first assist, you caught it at the elbow. The pass was the right play there, but on the next one like it, a shot fake or one dribble toward the rim is open to you too. If the defense knows you'll never shoot, they'll leave you and help on #30.</p>
+    </div>
+    <div class="box do">
+      <h4>Do this instead</h4>
+      <ul>
+        <li><strong>Every catch: rim first.</strong> Look at the basket, then the pass.</li>
+        <li><strong>Open from 15 feet or closer? Shoot it.</strong> Your coach would rather you take that shot than swing it again.</li>
+        <li><strong>Defender closing hard?</strong> Shot fake, one dribble, pull up or pass.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="focus" id="focus-3">
+    <div class="focus-head"><span class="rank">3</span><div><div class="head-row"><h3>Without the ball, keep moving</h3><span class="chip same">Work on it</span></div></div></div>
+    <div class="box saw">
+      <h4>What the film shows</h4>
+      <p>Early in the game there are long stretches where you stand still in one spot on the wing while the ball moves around. Later in the game you call for it with your hand up, but your defender is between you and the ball, so it never comes.</p>
+    </div>
+    <div class="box do">
+      <h4>Do this instead</h4>
+      <ul>
+        <li><strong>Standing for two seconds? Cut.</strong> Basket cut, then fill back out to a new spot.</li>
+        <li><strong>Defender in the passing lane?</strong> Go back door, toward the rim. That's how you get layups.</li>
+        <li><strong>Under pressure with the ball,</strong> pivot and pass quickly, the same way you did on the two assists. Holding it on the sideline gives the defense time to trap you.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+
+<section class="stack-lg" id="card">
+  <div class="stack">
+    <h2>Next game: your hustle card</h2>
+    <p>Count these yourself, or have someone in the stands do it. The last column is what I counted in this game's footage. It's close, not exact.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Count this</th><th>Goal</th><th>This game</th></tr></thead>
+      <tbody>
+        <tr><td>Teammate shots where you crashed</td><td>Every one</td><td class="tally">Some</td></tr>
+        <tr><td>Loose balls and deflections</td><td>3 or more</td><td class="tally">1 seen</td></tr>
+        <tr><td>Assists</td><td>Keep it up</td><td class="tally">2</td></tr>
+        <tr><td>Shots you took</td><td>3 or more</td><td class="tally">0 on film</td></tr>
+        <tr><td>Turnovers</td><td>Zero</td><td class="tally">0 seen</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul class="cues">
+    <li>Shot goes up: crash</li>
+    <li>Catch: rim first</li>
+    <li>Standing still: cut</li>
+  </ul>
+</section>
+
+<section class="stack-lg" id="plan">
+  <div class="stack">
+    <h2>Weekly plan</h2>
+    <p>Three short sessions, about 25 minutes each. A hoop and one or two partners.</p>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Session</th><th>Work</th><th>Fixes</th></tr></thead>
+      <tbody>
+        <tr><td>One</td><td>Weak-side crash from both wings, then 50 catch-and-shoot jumpers from the elbows</td><td class="tally">1, 2</td></tr>
+        <tr><td>Two</td><td>Catch, rim first: partner passes, you shot-fake, one dribble, pull up</td><td class="tally">2</td></tr>
+        <tr><td>Three</td><td>Cut and catch: from the wing, cut to the rim, come back out, catch and shoot. Then crash again</td><td class="tally">3, 1</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>At team practice this week, one thing: when you catch it and you're open, shoot it.</p>
+</section>
+
+<footer>
+  <h2>About this review</h2>
+  <p>Based on seven recordings from one game, about 20 minutes in total including dead-ball time. He wears black, number 21. Video numbers match the file names: "Video 0367" is the file IMG_0367. Times are minutes and seconds into that file.</p>
+  <p>Every recording was scanned every few seconds to find him, then live possessions were stepped through more closely. Each moment on this page was checked again frame by frame, with the jersey number readable before it went on the page. On the second assist, a referee blocks the moment he gets the ball, so it isn't counted as a steal; it's clear he has it a split second later.</p>
+  <p>The highlight reel has the two assists and four hustle plays above. Its zooms, slow motion and freeze frames are cut from the same footage. Nothing is added except graphics and music, which was made for the reel.</p>
+  <p>Limits worth knowing: one camera in the stands that follows the ball, so he is often small or out of frame. He wasn't on the floor for most of Video 0370. Some of black's points happened while the camera was off, so there may be plays of his that aren't shown here. I don't know the coach's instructions.</p>
+</footer>
+
+</div>
+
+<script>
+document.querySelectorAll('.speed').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var v = document.getElementById(btn.dataset.for);
+    if(!v) return;
+    var slow = btn.getAttribute('aria-pressed') !== 'true';
+    v.playbackRate = slow ? 0.5 : 1;
+    btn.setAttribute('aria-pressed', slow ? 'true' : 'false');
+    if (v.paused) { v.play().catch(function(){}); }
+  });
+});
+document.querySelectorAll('video').forEach(function(v){
+  v.addEventListener('play', function(){
+    var b = document.querySelector('.speed[data-for="'+v.id+'"]');
+    v.playbackRate = (b && b.getAttribute('aria-pressed') === 'true') ? 0.5 : 1;
+  });
+});
+</script>
+</body>
+</html>
