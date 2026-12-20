@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Don't watch. Play.</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1114;--ink:#eef0f3;--mut:#a5abb5;--y:#ffd23f;--r:#ff4b3e;--g:#38d47a;--line:#262a31}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+h1{font:800 clamp(40px,7vw,64px)/1 "Barlow Condensed",sans-serif;margin:6px 0 10px;text-transform:uppercase}
+h1 span{color:var(--y)}
+h2{font:800 28px/1.1 "Barlow Condensed",sans-serif;text-transform:uppercase;margin:40px 0 12px}
+.lede{color:var(--mut);max-width:60ch;margin:0 0 22px}
+.k{color:var(--y);font:600 15px "Barlow Condensed",sans-serif;letter-spacing:.04em}
+video{width:100%;display:block;background:#000;border-radius:8px;aspect-ratio:16/9}
+.part{margin:0 0 26px}
+.part p{margin:8px 0 0;color:var(--mut);font-size:15px}
+ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:8px}
+li b{font:800 18px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.bad b{color:var(--r)}.good b{color:var(--g)}
+li small{display:block;color:var(--mut);font-size:13px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.rules div{background:#181b20;border-top:4px solid var(--y);padding:16px;border-radius:6px}
+.rules h3{margin:0 0 6px;font:800 22px "Barlow Condensed",sans-serif;text-transform:uppercase}
+.rules p{margin:0;color:var(--mut)}
+@media(max-width:520px){li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<div class="k">Film room · #30 · Dec 19</div>
+<h1>Don't watch. <span>Play.</span></h1>
+<p class="lede">When the ball isn't in your hands, a lot of the time you're watching the game instead of playing it. Here are 12 plays from today's three games: what happened, what to do instead, and times you already did it right.</p>
+
+<div class="part"><video src="part1.mp4" controls playsinline preload="metadata"></video>
+<p>Part 1 · Shot goes up &nbsp;·&nbsp; Part 2 · Camping</p></div>
+<div class="part"><video src="part2.mp4" controls playsinline preload="metadata"></video>
+<p>Part 3 · Getting back &nbsp;·&nbsp; Part 4 · The right way &nbsp;·&nbsp; Your 3 rules</p></div>
+
+<h2>The plays</h2>
+<ol id="plays"></ol>
+
+<h2>Your 3 rules</h2>
+<div class="rules">
+<div><h3>Shot goes up: move</h3><p>Crash the glass or sprint back. Decide in one second. Never stand and watch.</p></div>
+<div><h3>No camping</h3><p>On offense, be on a real spot: wing, corner, short corner. Never out by half court.</p></div>
+<div><h3>Safety is one guy, ready</h3><p>Top of the key, facing the ball, in a stance. Everyone else crashes.</p></div>
+</div>
+</main>
+<script>
+{
+const P=[
+["bad","Watching","","Four tries at the rim while you watch from the top of the key. Box out."],
+["bad","Watching","","Shot goes up, you're 15 feet away and unguarded. Crash."],
+["bad","Watching","","Three offensive boards for them; your man walks into the lane. Follow him and box out."],
+["bad","Camping","","Stopped at the center circle while four teammates attack the zone. Fill a spot."],
+["bad","Camping","","Parked on the sideline; shot goes up 40 feet away. Space to the wing, then crash."],
+["bad","Camping","","Out by half court while four teammates work inside the arc. Step in to a real spot."],
+["bad","Spectator","","Far sideline by our bench as #20 shoots. Be the safety at the top of the key, or crash."],
+["bad","Spectator","","Hand up at the center circle. Then the good part: first back on the turnover."],
+["bad","Not back","","Fast break the other way, you're still at the far end. Turnover means sprint."],
+["good","Hustle","","Loose ball: first to go, chase it down, push it to the rim. Every time."],
+["good","In there","","In the lane with a body on somebody for three straight shots."],
+["good","First back","","Sprints back on the steal and gets to the rim to contest."]];
+document.getElementById("plays").innerHTML=P.map((p,i)=>`<li class="${p[0]}"><b>${i+1}. ${p[1]}</b><div>${p[3]}</div></li>`).join("");
+}
+</script>
+</body>
+</html>
